@@ -1,5 +1,6 @@
 import * as M from './meds.js';
 import { burst, celebrate } from './confetti.js';
+import { play } from './sounds.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -100,25 +101,28 @@ function render() {
 
 async function save(slot, value) {
   const day = today;
-  let saved = false;
+  let saved = false, stored = false;
+  play('tap');
   saving.set(slot.id, taken[slot.id]);
   render();
   const slow = setTimeout(() => say('Not saved yet. Please check the internet and keep this page open.'), 8000);
   try {
     await store.save(day, slot.id, value);
-    if (day === today) { taken = { ...taken, [slot.id]: value }; saving.delete(slot.id); say(''); saved = value; }
+    if (day === today) { taken = { ...taken, [slot.id]: value }; saving.delete(slot.id); say(''); saved = value; stored = true; }
   } catch {
     if (day === today) { saving.delete(slot.id); say('That did not save. Please tap it again.'); }
   }
   clearTimeout(slow);
   render();
+  if (stored && !saved) play('undone');
   if (!saved) return;
   // only after a tap has really saved, so reopening the page later stays calm
   if (!$('done').hidden) {
     scrollTo({ top: 0, behavior: 'smooth' });
     $('done').classList.remove('pop'); void $('done').offsetWidth; $('done').classList.add('pop');
-    celebrate();
+    celebrate(); play('allDone');
   } else {
+    play('taken');
     const box = document.querySelector(`[data-slot="${slot.id}"] .box`)?.getBoundingClientRect();
     if (box) burst(box.x + box.width / 2, box.y + box.height / 2);
   }
@@ -270,6 +274,7 @@ async function connect() {
   }
 }
 
+document.addEventListener('touchstart', () => {}, { passive: true }); // lets iPhones show the pressed-in look
 $('demo').hidden = !DEMO;
 refresh();
 setInterval(refresh, 30000);

@@ -23,7 +23,8 @@ h1 { margin:0; -webkit-text-size-adjust:100%; text-size-adjust:100%; font-size:m
 
 .card { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:clamp(8px,3.2vw,14px); width:100%; min-height:112px; margin-bottom:12px;
   padding:14px clamp(12px,4vw,18px); text-align:left; background:#fff; border:3px solid var(--line); border-radius:24px; }
-.card:active { background:#faf8f3; }
+.card { transition:transform .12s; }
+.card:active { transform:scale(.96); background:#efe9dc; }
 /* if the words do not fit beside the icon, they drop below it; the checkbox always keeps its place */
 .card .main { display:flex; flex-wrap:wrap; align-items:center; gap:6px clamp(10px,3.6vw,16px); }
 .card .main > :last-child { flex:1 1 auto; width:min-content; max-width:100%; }
