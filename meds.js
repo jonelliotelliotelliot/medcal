@@ -13,7 +13,7 @@ export const WORKER_URL = 'https://medcal-alerts.bitter-dawn-a6d3.workers.dev';
 // A slot with a missing time or startDate stays hidden and sends no alerts.
 export const SLOTS = [
   { id: 'iron', label: 'Iron', pills: 'Ferrous fumarate', note: 'By itself, empty stomach', icon: 'iron',
-    time: '13:00', everyDays: 2, startDate: '2026-12-25' },
+    time: '15:00', everyDays: 2, startDate: '2026-12-25' },
   { id: 'morning', label: 'Morning', pills: 'Metformin', icon: 'sun', time: '09:00' },
   { id: 'afternoon', label: 'Afternoon', pills: 'Metformin', icon: 'cloud', time: '12:00' },
   { id: 'evening', label: 'Evening', pills: 'Assorted pills', icon: 'moon', time: '19:00' },

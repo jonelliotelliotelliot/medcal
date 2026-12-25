@@ -31,7 +31,9 @@ test('alerts at due time, +30 and family at +60, winter and summer', () => {
   assert.deepEqual(roles('2026-12-26T19:30:00-05:00', slots), ['evening:mom']);
   assert.deepEqual(roles('2026-12-26T20:00:00-05:00', slots), ['evening:family']);
   assert.deepEqual(roles('2027-07-01T09:00:00-04:00', slots), ['morning:mom']);
-  assert.deepEqual(roles('2026-12-27T13:00:00-05:00', slots), ['afternoon:family', 'iron:mom']);
+  assert.deepEqual(roles('2026-12-27T15:00:00-05:00', slots), ['iron:mom']);
+  assert.deepEqual(roles('2026-12-27T16:00:00-05:00', slots), ['iron:family']);
+  assert.deepEqual(roles('2026-12-28T15:00:00-05:00', slots), []);
   assert.deepEqual(roles('2026-12-26T13:00:00-05:00', slots), ['afternoon:family']);
 });
 
