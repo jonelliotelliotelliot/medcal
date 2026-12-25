@@ -89,7 +89,8 @@ function render() {
     else if (done) text.append(el('span', 'state', 'Taken'));
     else if (s.note) text.append(el('span', 'note', s.note));
     const box = el('div', 'box'); box.append(icon('check'));
-    card.append(mark, text, box);
+    const main = el('div', 'main'); main.append(mark, text);
+    card.append(main, box);
     card.onclick = () => { if (busy) return; done ? askUndo(s) : save(s, true); };
     return card;
   }));
