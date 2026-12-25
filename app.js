@@ -7,8 +7,7 @@ const params = new URLSearchParams(location.search);
 // ?demo          practise without touching the real records
 // ?demo&date=2026-12-25&time=13:00   look at a particular day or time
 const DEMO = params.has('demo');
-const slots = !DEMO ? M.SLOTS : M.SLOTS.map(s => s.id === 'iron' && !s.startDate
-  ? { ...s, startDate: '2026-12-25' } : s); // sample iron days, practice mode only
+const slots = M.SLOTS;
 
 const firebaseConfig = {
   apiKey: 'AIzaSyBDQXskd8BvS2zp-QGe76qHpdFN7KrlUps',

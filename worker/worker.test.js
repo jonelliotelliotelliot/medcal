@@ -5,7 +5,7 @@ import { localNow, isDue, slotsFor, SLOTS } from '../meds.js';
 import worker, { planAlerts, runSchedule, messageFor } from './worker.js';
 import { encrypt, vapid, publicKey } from './push.js';
 
-const slots = SLOTS.map(s => s.id === 'iron' ? { ...s, startDate: '2026-12-25' } : s);
+const slots = SLOTS;
 const roles = (iso, list) => planAlerts(Date.parse(iso), list).alerts.map(a => `${a.slot.id}:${a.role}`);
 
 test('day rolls over at 3am Toronto time', () => {
@@ -13,7 +13,7 @@ test('day rolls over at 3am Toronto time', () => {
   assert.equal(localNow(Date.parse('2026-12-26T03:00:00-05:00')).dayKey, '2026-12-26');
 });
 test('iron is strictly every other day, across year end and clock changes', () => {
-  const iron = slots[0]; let prev = false;
+  const iron = slots.find(s => s.id === 'iron'); let prev = false;
   for (let i = 0; i < 400; i++) {
     const d = new Date(Date.UTC(2026, 11, 25 + i)).toISOString().slice(0, 10);
     assert.equal(isDue(iron, d), !prev); prev = !prev;
@@ -31,8 +31,8 @@ test('alerts at due time, +30 and family at +60, winter and summer', () => {
   assert.deepEqual(roles('2026-12-26T19:30:00-05:00', slots), ['evening:mom']);
   assert.deepEqual(roles('2026-12-26T20:00:00-05:00', slots), ['evening:family']);
   assert.deepEqual(roles('2027-07-01T09:00:00-04:00', slots), ['morning:mom']);
-  assert.deepEqual(roles('2026-12-25T13:00:00-05:00', slots), ['iron:mom', 'afternoon:mom']);
-  assert.deepEqual(roles('2026-12-26T13:00:00-05:00', slots), ['afternoon:mom']);
+  assert.deepEqual(roles('2026-12-27T13:00:00-05:00', slots), ['afternoon:family', 'iron:mom']);
+  assert.deepEqual(roles('2026-12-26T13:00:00-05:00', slots), ['afternoon:family']);
 });
 
 // a stand-in phone that decrypts exactly as RFC 8291 says a browser should
@@ -99,9 +99,9 @@ test('sign-up needs the code and a real push address', async t => {
   assert.equal(await post({ code: 'x', role: 'mom', subscription: phone('evil.example').sub }), 400);
 });
 test('pills due together make one alert', () => {
-  const both = slotsFor('2026-12-25', slots).filter(s => s.time === '13:00');
+  const both = ['iron', 'afternoon'].map(id => slots.find(s => s.id === id));
   assert.equal(messageFor('mom', both).title, 'Time for your iron and afternoon pills');
-  assert.equal(messageFor('mom', both).body, 'Iron: empty stomach. Tap to open your calendar.');
+  assert.equal(messageFor('mom', both).body, 'Iron: by itself, empty stomach. Tap to open your calendar.');
   assert.equal(messageFor('mom', both.slice(0, 1)).title, 'Time for your iron pill');
   assert.equal(messageFor('family', both.slice(0, 1)).title, "Mom's iron pill is not checked off");
 });

@@ -12,10 +12,10 @@ export const WORKER_URL = 'https://medcal-alerts.bitter-dawn-a6d3.workers.dev';
 // everyDays + startDate: only due every N days, counted from startDate (YYYY-MM-DD).
 // A slot with a missing time or startDate stays hidden and sends no alerts.
 export const SLOTS = [
-  { id: 'iron', label: 'Iron', pills: 'Ferrous fumarate', note: 'Empty stomach', icon: 'iron',
-    time: '13:00', everyDays: 2, startDate: '2026-12-27' },
+  { id: 'iron', label: 'Iron', pills: 'Ferrous fumarate', note: 'By itself, empty stomach', icon: 'iron',
+    time: '13:00', everyDays: 2, startDate: '2026-12-25' },
   { id: 'morning', label: 'Morning', pills: 'Metformin', icon: 'sun', time: '09:00' },
-  { id: 'afternoon', label: 'Afternoon', pills: 'Metformin', icon: 'cloud', time: '13:00' },
+  { id: 'afternoon', label: 'Afternoon', pills: 'Metformin', icon: 'cloud', time: '12:00' },
   { id: 'evening', label: 'Evening', pills: 'Assorted pills', icon: 'moon', time: '19:00' },
 ];
 
@@ -26,6 +26,8 @@ export const PILL_LIST = {
       ['Metformin', '500 mg', '2 tablets'] ] },
     { title: 'Afternoon', icon: 'cloud', items: [
       ['Metformin', '500 mg', '2 tablets'] ] },
+    { title: 'Iron', icon: 'iron', slot: 'iron', items: [
+      ['Ferrous fumarate', '300 mg', 'Every other day, by itself, on an empty stomach'] ] },
     { title: 'Evening', total: '8 pills in total', icon: 'moon', items: [
       ['Bisoprolol', '2.5 mg', '3 tablets'],
       ['Rosuvastatin', '10 mg', '1 tablet'],
@@ -33,8 +35,6 @@ export const PILL_LIST = {
       ['Mirabegron', '50 mg', '1 tablet'],
       ['Clopidogrel', '75 mg', '1 tablet'],
       ['Vitamin B12', '1000 mcg', '1 tablet, every day'] ] },
-    { title: 'Iron', icon: 'iron', slot: 'iron', items: [
-      ['Ferrous fumarate', '300 mg', 'Every other day, on an empty stomach'] ] },
   ],
 };
 
