@@ -1,0 +1,84 @@
+:root { --bg:#f6f3ec; --ink:#1d1b18; --soft:#5d574e; --line:#d8d1c3; --green:#1d7a3e; --green-bg:#e0f0e3; --blue:#0b5bb5; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0 auto; max-width:620px; padding:calc(20px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom));
+  background:var(--bg); color:var(--ink); font:1.25rem/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  -webkit-tap-highlight-color:transparent; }
+button,input,select { font:inherit; color:inherit; }
+button { cursor:pointer; touch-action:manipulation; }
+:focus-visible { outline:4px solid var(--blue); outline-offset:3px; }
+
+#demo { margin:0 0 16px; padding:10px; border-radius:10px; background:#ffd84d; font-size:1rem; font-weight:700; text-align:center; }
+header { margin-bottom:22px; }
+h1 { margin:0; font-size:clamp(3rem,16.5vw,5.5rem); line-height:1; font-weight:800; letter-spacing:-.035em; }
+#date { margin:8px 0 0; font-size:1.9rem; font-weight:600; color:var(--soft); }
+#message:empty { display:none; }
+#message { margin:0 0 16px; padding:16px 18px; border-radius:16px; background:#fff; border:2px solid var(--ink); font-weight:600; }
+
+#done { display:flex; align-items:center; gap:16px; margin-bottom:16px; padding:18px 20px; border-radius:22px; background:var(--green); color:#fff; }
+#done svg { width:44px; height:44px; flex:none; }
+#done strong { display:block; font-size:1.8rem; line-height:1.15; }
+
+.card { display:grid; grid-template-columns:54px 1fr 60px; align-items:center; gap:14px; width:100%; min-height:122px; margin-bottom:14px;
+  padding:18px; text-align:left; background:#fff; border:3px solid var(--line); border-radius:24px; }
+.card:active { background:#faf8f3; }
+.card .icon { width:50px; height:50px; }
+.card .icon svg { width:100%; height:100%; fill:currentColor; }
+.sun { color:#e39a00; } .cloud { color:#d96a00; } .moon { color:#4b45b8; } .iron { color:#b3392f; }
+.card strong { display:block; font-size:1.8rem; line-height:1.15; letter-spacing:-.015em; }
+.card span { display:block; font-size:1.3rem; color:var(--soft); }
+.card .note { color:#9c2b22; font-weight:700; }
+.box { width:58px; height:58px; border:4px solid #756e63; border-radius:16px; display:grid; place-items:center; color:#fff; }
+.box svg { width:42px; height:42px; visibility:hidden; }
+.card.now { border-color:var(--ink); }
+.card.taken { background:var(--green-bg); border-color:transparent; }
+.card.taken .box { background:var(--green); border-color:var(--green); }
+.card.taken .box svg { visibility:visible; }
+.card.taken .state { color:var(--green); font-weight:700; }
+.card.saving .box { border-style:dashed; }
+
+figure { margin:34px 0 0; background:#fff; border-radius:22px; overflow:hidden; }
+figure img { display:block; width:100%; max-height:75vh; object-fit:contain; background:#e9e4d9; }
+figcaption { padding:16px 18px; }
+figcaption strong,figcaption span { display:block; }
+figcaption span { color:var(--soft); font-size:1.1rem; }
+
+.plain,.primary { display:block; width:100%; min-height:62px; margin-top:14px; padding:14px 18px; border-radius:18px; font-weight:700; }
+.plain { background:transparent; border:3px solid var(--line); }
+.primary { background:var(--blue); border:0; color:#fff; }
+#open-list { margin-top:28px; }
+
+dialog { width:min(580px,calc(100% - 28px)); max-height:88vh; overflow:auto; padding:24px; border:0; border-radius:26px; color:var(--ink); }
+dialog::backdrop { background:rgb(29 27 24 / .6); }
+dialog h2 { margin:0 0 12px; font-size:1.9rem; line-height:1.15; }
+#list { padding:0; overflow:hidden; }
+#list[open] { display:flex; flex-direction:column; }
+.list-head { flex:none; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 16px 14px 22px; border-bottom:2px solid var(--line); }
+.list-head h2 { margin:0; }
+.close { flex:none; display:grid; place-items:center; width:60px; height:60px; padding:0; border:0; border-radius:18px; background:#ece7dc; }
+.close svg { width:30px; height:30px; }
+/* the bottom margin keeps the scroll bar clear of the rounded corners */
+.list-body { min-height:0; overflow-y:auto; overscroll-behavior:contain; margin-bottom:22px; padding:0 22px; }
+#pill-groups section { padding:20px 0 10px; }
+#pill-groups section + section { border-top:2px solid var(--line); }
+.group-head { display:flex; align-items:center; gap:14px; margin-bottom:6px; }
+.group-head .icon { flex:none; width:44px; height:44px; }
+.group-head .icon svg { display:block; width:100%; height:100%; fill:currentColor; }
+.group-head span { display:block; color:var(--soft); font-size:1.1rem; }
+dialog h3 { margin:0; font-size:1.6rem; line-height:1.2; }
+dialog ul { list-style:none; margin:0; padding:0; }
+dialog li { padding:10px 0 10px 58px; }
+dialog li span { display:block; color:var(--soft); font-size:1.1rem; }
+.small { color:var(--soft); font-size:1rem; }
+details { margin-top:16px; font-size:1.1rem; }
+summary { padding:12px 0; color:var(--soft); cursor:pointer; }
+label { display:block; margin-top:12px; font-weight:600; }
+input,select { display:block; width:100%; min-height:54px; margin-top:6px; padding:10px 14px; border:2px solid #756e63; border-radius:12px; background:#fff; }
+a { color:var(--blue); }
+dialog h2:focus { outline:none; }
+
+#confetti { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:10; }
+@media (prefers-reduced-motion: no-preference) {
+  .pop { animation:pop .7s cubic-bezier(.2,1.5,.4,1); }
+  @keyframes pop { from { transform:scale(.8); opacity:0; } }
+}

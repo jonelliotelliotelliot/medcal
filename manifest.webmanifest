@@ -1,0 +1,11 @@
+{
+  "id": "./",
+  "name": "Med Calendar",
+  "short_name": "Med Calendar",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#f6f3ec",
+  "icons": [{ "src": "pillicon2.png", "sizes": "180x180", "type": "image/png" }]
+}

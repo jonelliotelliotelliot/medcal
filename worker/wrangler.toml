@@ -1,0 +1,12 @@
+name = "medcal-alerts"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[[kv_namespaces]]
+binding = "SUBS"
+id = "61f95e049d3447a59fcfa0f48e230225"
+
+# Secrets, never stored in this file: VAPID_JWK, SETUP_CODE
