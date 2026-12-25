@@ -1,6 +1,7 @@
 import * as M from './meds.js';
 import { burst, celebrate } from './confetti.js';
 import { play } from './sounds.js';
+import { ANIMALS } from './animals.js';
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -163,47 +164,45 @@ function fillList() {
 }
 $('open-list').onclick = () => { fillList(); showAlertStatus(); $('list').showModal(); document.querySelector('.list-body').scrollTop = 0; };
 
-// ---- a landscape a day: Cleveland Museum of Art, then The Met if that is down ----
+// ---- a cute animal each time the calendar is opened or refreshed ----
+let photoTurn = 0;
+function nextAnimals() {
+  let seen = [];
+  try { seen = JSON.parse(localStorage.getItem('animals-seen')) || []; } catch {}
+  const shuffle = list => list.map(a => [Math.random(), a]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+  let fresh = ANIMALS.filter(a => !seen.includes(a.src));
+  if (!fresh.length) { // seen them all: start again, but not with the one just shown
+    const last = seen.at(-1);
+    seen = last ? [last] : [];
+    fresh = ANIMALS.filter(a => a.src !== last);
+  }
+  return { seen, queue: shuffle(fresh) };
+}
+async function showAnimal() {
+  const turn = ++photoTurn;
+  const { seen, queue } = nextAnimals();
+  for (const animal of queue.slice(0, 5)) { // if a picture has gone from the web, quietly try another
+    const img = new Image();
+    img.referrerPolicy = 'no-referrer';
+    img.src = animal.src;
+    try { await img.decode(); } catch { console.warn('Picture unavailable', animal.src); continue; }
+    if (turn !== photoTurn) return;
+    img.alt = animal.name;
+    $('photo-img').replaceWith(img); img.id = 'photo-img';
+    $('photo-name').textContent = animal.name;
+    $('photo').hidden = false;
+    try { localStorage.setItem('animals-seen', JSON.stringify([...seen, animal.src])); } catch {}
+    return;
+  }
+}
+
+// ---- alerts ----
+const canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 const getJson = async url => {
   const r = await fetch(url, { signal: AbortSignal.timeout(12000) });
   if (!r.ok) throw new Error(`${r.status} ${url}`);
   return r.json();
 };
-async function fromCleveland(n) {
-  const url = skip => 'https://openaccess-api.clevelandart.org/api/artworks/?q=landscape&type=Painting&has_image=1&cc0=1&limit=1&skip=' + skip;
-  let d = await getJson(url(n % 400));
-  if (!d.data.length) d = await getJson(url(n % d.info.total));
-  const a = d.data[0];
-  return { src: a.images.web.url, title: a.title, artist: a.creators?.[0]?.description };
-}
-async function fromMet(n) {
-  const base = 'https://collectionapi.metmuseum.org/public/collection/';
-  const { objectIDs } = await getJson(`${base}v1.1/search?hasImages=true&medium=Paintings&q=landscape&limit=12&offset=${n % 300}`);
-  for (const id of objectIDs) {
-    const a = await getJson(`${base}v1/objects/${id}`).catch(() => ({}));
-    if (a.primaryImageSmall) return { src: a.primaryImageSmall, title: a.title, artist: a.artistDisplayName };
-  }
-  throw new Error('No Met picture found');
-}
-async function showArt(day) {
-  const n = Date.parse(day) / 86400000 * 7; // same picture all day, a different one tomorrow
-  for (const source of [fromCleveland, fromMet]) {
-    try {
-      const art = await source(n);
-      const img = new Image(); img.src = art.src; await img.decode();
-      if (day !== today) return;
-      $('art-img').src = art.src; $('art-img').alt = art.title || 'Painting';
-      $('art-title').textContent = art.title || 'Untitled';
-      $('art-artist').textContent = art.artist || 'Unknown artist';
-      $('art').hidden = false;
-      return;
-    } catch (e) { console.warn('Art source failed', e); }
-  }
-  if (day === today) $('art').hidden = true;
-}
-
-// ---- alerts ----
-const canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 const b64ToBytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 async function showAlertStatus() {
   const status = $('alerts-status'), form = $('alerts-form');
@@ -248,7 +247,7 @@ function refresh() {
     $('day').textContent = nameOfDay(today, { weekday: 'long' });
     $('date').textContent = nameOfDay(today, { month: 'long', day: 'numeric' });
     $('done-text').textContent = `No more pills for ${nameOfDay(today, { weekday: 'long' })}.`;
-    showArt(today);
+    showAnimal();
     connect();
   }
   render();
@@ -277,4 +276,9 @@ document.addEventListener('touchstart', () => {}, { passive: true }); // lets iP
 $('demo').hidden = !DEMO;
 refresh();
 setInterval(refresh, 30000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  const day = today;
+  refresh();
+  if (day === today) showAnimal(); // a new day already brings a new picture
+});

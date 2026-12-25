@@ -46,9 +46,7 @@ h1 { margin:0; -webkit-text-size-adjust:100%; text-size-adjust:100%; font-size:m
 
 figure { margin:34px 0 0; background:#fff; border-radius:22px; overflow:hidden; }
 figure img { display:block; width:100%; max-height:75vh; object-fit:contain; background:#e9e4d9; }
-figcaption { padding:16px 18px; }
-figcaption strong,figcaption span { display:block; }
-figcaption span { color:var(--soft); font-size:1.1rem; }
+figcaption { padding:16px 18px; font-size:1.5rem; font-weight:700; text-align:center; }
 
 .plain,.primary { display:block; width:100%; min-height:62px; margin-top:14px; padding:14px 18px; border-radius:18px; font-weight:700; }
 .plain { background:transparent; border:3px solid var(--line); }
